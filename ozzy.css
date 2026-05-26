@@ -1,0 +1,364 @@
+/* --- RESETEO Y BASES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background-color: #000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid #333;
+}
+
+.logo {
+    font-family: 'Metal Mania', cursive;
+    font-size: 2.5rem;
+    color: #bc0000;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* --- MAIN (Contenedor General) --- */
+main {
+    flex: 1; /* Empuja el footer al fondo */
+}
+
+/* Flechas del Slider - Forzadas a los extremos */
+.arrow {
+    position: absolute; /* Se posicionan respecto a .slider-container */
+    top: 50%;
+    transform: translateY(-50%); /* Centrado vertical perfecto */
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid #333;
+    font-size: 3rem; /* Un poco más grandes para que tengan presencia */
+    padding: 15px 25px;
+    cursor: pointer;
+    z-index: 100; /* Por encima de cualquier imagen u overlay */
+    transition: background 0.3s ease, transform 0.2s ease;
+    
+    /* Evita que el usuario seleccione el texto de la flecha al hacer doble clic rápido */
+    user-select: none; 
+}
+
+.arrow:hover {
+    background: rgba(188, 0, 0, 0.9);
+}
+
+/* Forzamos la posición en los extremos horizontales */
+.left-arrow { 
+    left: 30px; 
+}
+
+.right-arrow { 
+    right: 30px; 
+}
+
+/* --- SLIDER (Index) - Optimizado por tu Senior --- */
+.slider-container {
+    position: relative;
+    height: 100vh; /* Ocupa el total de la pantalla */
+    width: 100%;
+    background-color: #000;
+    overflow: hidden; /* Evita cualquier desborde inesperado */
+}
+
+.slider-content {
+    position: relative;
+    width: 100%;  /* Corregido de 100vh a 100% */
+    height: 100%; /* Hereda el 100vh del padre */
+}
+
+.slide {
+    display: none; 
+    width: 100%;
+    height: 100%;
+    position: relative; /* Bloquea el overlay-text dentro de este slide */
+}
+
+.slide.active {
+    display: block; 
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(40%) brightness(50%);
+}
+
+.overlay-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 80%;
+    max-width: 700px;
+    z-index: 5;
+    pointer-events: none; /* Evita que el texto bloquee los clics en flechas */
+}
+
+.overlay-text h2 {
+    font-family: 'Metal Mania', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 10px #000;
+}
+
+/* Flechas del Slider */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: 1px solid #333;
+    font-size: 2.5rem;
+    padding: 15px 20px;
+    cursor: pointer;
+    z-index: 100; /* Siempre por encima de la imagen */
+    transition: 0.3s;
+}
+
+.arrow:hover {
+    background: rgba(188, 0, 0, 0.8);
+}
+
+.left-arrow { left: 20px; }
+.right-arrow { right: 20px; }
+
+/* --- FORMULARIO (Contacto) --- */
+/* Estilo específico cuando el main contiene el form */
+main:has(form) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+form {
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #333;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #ccc;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #252525;
+    border: 1px solid #444;
+    color: #fff;
+    border-radius: 4px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background-color: #bc0000;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Metal Mania', cursive;
+    font-size: 1.8rem;
+    transition: transform 0.2s ease;
+    text-transform: uppercase;
+}
+
+button[type="submit"]:active {
+    transform: scale(1.15); /* Efecto de agrandado solicitado */
+}
+
+/* --- BIO Y MAPA --- */
+.bio-section {
+    padding: 60px 10%;
+    background: #1a1a1a;
+}
+
+.bio-section h2 {
+    color: #bc0000;
+    margin-bottom: 20px;
+    font-family: 'Metal Mania', cursive;
+}
+
+.map-container {
+    margin-top: 30px;
+    border: 5px solid #333;
+    filter: grayscale(100%) contrast(1.2);
+}
+
+/* --- FOOTER E ICONOS --- */
+footer {
+    background: #000;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #333;
+}
+
+.footer-links {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+#instagramIco, #spotifyIco {
+    width: 35px;
+    height: 35px;
+    border-radius: 15px;
+    filter: grayscale(100%) invert(1);
+    transition: 0.3s;
+}
+
+#instagramIco:hover, #spotifyIco:hover {
+    filter: grayscale(0%) invert(0);
+}
+
+.hamburger-icon {
+    display: none; /* Oculto en PC */
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+}
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* --- TABLETS Y CELULARES (Menos de 768px) --- */
+@media (max-width: 768px) {
+    
+    /* Navbar Ajustada */
+    .navbar {
+        padding: 1rem 6%;
+    }
+
+    .logo {
+        font-size: 2rem; /* Achicamos el logo para que no sature */
+    }
+
+    /* Activamos la hamburguesa visualmente */
+    .hamburger-icon {
+        display: block; 
+    }
+
+    /* Preparación del menú para tu lógica de apertura */
+    .nav-links {
+        display: none; /* Lo ocultamos por defecto en mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 100%; /* Despliega justo abajo del navbar */
+        left: 0;
+        width: 100%;
+        background-color: #000;
+        padding: 20px;
+        gap: 15px;
+        text-align: center;
+        border-bottom: 2px solid #333;
+    }
+
+    .nav-links.open{
+        display: flex;
+    }
+
+    /* NOTA: Cuando manejes la hamburguesa, vas a tener que agregarle 
+       una clase (ej: .nav-links.open) con JS para ponerle 'display: flex' */
+
+
+    /* Slider Adaptado a Pantallas Chicas */
+    .overlay-text h2 {
+        font-size: 2.2rem; /* El título gigante de 3.5rem se rompía en mobile */
+    }
+
+    .overlay-text p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+    /* Achicamos las flechas para que no tapen toda la foto de Ozzy */
+    .arrow {
+        font-size: 2rem;
+        padding: 10px 15px;
+    }
+
+    .left-arrow { left: 10px; }
+    .right-arrow { right: 10px; }
+
+
+    /* Secciones de Contenido */
+    .bio-section {
+        padding: 40px 5%; /* Menos margen lateral para aprovechar espacio */
+    }
+
+    .map-container iframe {
+        height: 300px; /* Un mapa de 450px de alto es enorme para un celular */
+    }
+}
+
+/* --- CELULARES CHICOS (Menos de 480px) --- */
+@media (max-width: 480px) {
+    
+    .overlay-text h2 {
+        font-size: 1.8rem;
+    }
+
+    .overlay-text {
+        width: 90%; /* Le damos más aire al texto contenedor */
+    }
+
+    /* Flechas ultra-compactas para pantallas mini */
+    .arrow {
+        font-size: 1.5rem;
+        padding: 8px 12px;
+    }
+
+    footer {
+        padding: 30px 15px;
+    }
+}
